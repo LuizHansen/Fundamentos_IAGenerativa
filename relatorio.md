@@ -65,3 +65,64 @@ Quando ocorre qualquer falha de validação, o sistema retorna:
   "categoria": "Geral",
   "erro": true
 }
+```
+## 3. Testes Comparativos
+
+Foram realizados testes com:
+
+- 10 repetições por temperatura
+- 3 temperaturas diferentes: 0.0, 0.5 e 1.0
+- Mensagem utilizada: "Quero cancelar minha assinatura"
+
+### 3.1 Resultados Observados
+
+#### Temperatura 0.0
+- Resultado consistente nas 10 execuções
+- Nenhuma variação de categoria
+- Nenhum fallback acionado
+- Modelo altamente determinístico
+
+#### Temperatura 0.5
+- Pequena variação em algumas execuções
+- Eventuais diferenças de formatação
+- Validação garantiu estabilidade do sistema
+- Fallback acionado apenas quando necessário
+
+#### Temperatura 1.0
+- Maior variabilidade nas respostas
+- Algumas respostas vieram com pequenas inconsistências
+- Em casos de JSON malformado, o fallback foi acionado corretamente
+- Sistema não quebrou em nenhuma execução
+
+---
+
+## 4. Análise Técnica
+
+Observou-se que:
+
+- Temperaturas baixas produzem respostas mais determinísticas
+- Temperaturas altas aumentam criatividade e risco de erro estrutural
+- O parser + validação impedem falhas críticas
+- O fallback garante resiliência
+
+O sistema está protegido contra:
+
+- JSON inválido
+- Categoria inexistente
+- Campo ausente
+- Erros inesperados
+
+---
+
+## 5. Conclusão
+
+O classificador agora pode ser considerado "Production Ready", pois:
+
+- Não quebra diante de erro do modelo
+- Valida todas as respostas antes de utilizá-las
+- Possui fallback seguro
+- Foi testado sob diferentes níveis de aleatoriedade
+- Demonstra comportamento estável em múltiplas execuções
+
+A arquitetura implementada garante robustez e previsibilidade,
+mesmo utilizando modelos probabilísticos como LLMs.
